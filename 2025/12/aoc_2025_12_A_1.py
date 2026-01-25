@@ -65,7 +65,13 @@ class Region:
             return False
 
         # calculate total full area needed for all presents and return True if smaller than total area of region
-        if sum(num * presents[idx].used_area for idx, num in enumerate(self.presents)) <= self.area:
+        if sum(num * presents[idx].full_area for idx, num in enumerate(self.presents)) <= self.area:
+            return True
+
+        # calculate how many 3x3 presents (without holes) fit in the given dimensions and
+        # return False if smaller than total number of presents
+        # (running this script with coverage reveals these lines are never executed)
+        if (self.width // 3) * (self.height // 3) < sum(num for num in self.presents):
             return True
 
         # no further checks are necessary in this case: all regions that are large enough can also fit all presents
@@ -166,4 +172,4 @@ if __name__ == "__main__":
     #   Finished 'main' in less than a millisecond
     # using input data:
     #   End result: 512
-    #   Finished 'main' in 15 milliseconds
+    #   Finished 'main' in 12 milliseconds
