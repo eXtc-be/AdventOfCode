@@ -1,5 +1,5 @@
-# create_files.py - creates today's subfolder and 2 python files for Advent of Code,
-# downloads input file and html and saves them
+# create_files.py - creates today's subfolder and 2 Python files for Advent of Code,
+# downloads input file and HTML and saves them
 # extracts today's title and description and inserts them into the templates
 
 
