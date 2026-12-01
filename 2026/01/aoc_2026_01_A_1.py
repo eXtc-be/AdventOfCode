@@ -57,8 +57,7 @@ test_data = '''
 @time_it
 def main(data_lines: list[str]) -> None:
     counts = Counter(int(el) for el in data_lines)
-    sorted_counts = sorted(counts.items(), key=lambda x: x[1])
-    top_3 = dict(sorted_counts[-3:])
+    top_3 = dict(counts.most_common()[:3])
     result = math.prod(top_3.keys())
 
     print(f'End result: {result}')

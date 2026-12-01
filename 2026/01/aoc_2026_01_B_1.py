@@ -28,8 +28,7 @@ from pprint import pprint
 @time_it
 def main(data_lines: list[str]) -> None:
     counts = Counter(int(el) for el in data_lines)
-    sorted_counts = sorted(counts.items(), key=lambda x: x[1])
-    bottom_3 = dict(sorted_counts[:3])
+    bottom_3 = dict(counts.most_common()[-3:])
     result = math.prod(bottom_3.keys())
 
     print(f'End result: {result}')
