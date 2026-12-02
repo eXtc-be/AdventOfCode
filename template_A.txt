@@ -35,9 +35,10 @@ test_data = '''
 
 @time_it
 def main(data_lines: list[str]) -> None:
+    result = 0
     # your code
 
-    print(f'End result: {0}')
+    print(f'End result: {result}')
 
 
 if __name__ == "__main__":
