@@ -1,5 +1,5 @@
 # aoc_2026_01_B_1.py - Day 1: Dusty Shed - part 2
-# Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
+# Analyze your list of IDs again. What do you get if you multiply together the three IDs which appear least often?
 # https://adventofcode.com/2026/day/1
 
 
