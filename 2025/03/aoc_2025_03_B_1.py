@@ -1,6 +1,8 @@
 # aoc_2025_03_B_1.py - Day 3: Lobby - part 2
 # What is the new total output joltage?
 # https://adventofcode.com/2025/day/3
+
+
 from functools import reduce
 
 from aoc_2025_03_A_1 import (
