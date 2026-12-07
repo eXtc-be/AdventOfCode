@@ -3,8 +3,8 @@
 # https://adventofcode.com/2026/day/7
 
 # it appears there is at least one loop in the path to/from X
-# the only solution to solve on of those is to treat it as a system of equations
-# not going to do that.
+# the only solution to solve one of those is to treat it as a system of equations
+# and solve with a library like z3. not going to do that...
 
 
 from aoc_2026_07_A_1 import (
