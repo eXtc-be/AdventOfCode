@@ -13,7 +13,7 @@ import requests
 from requests.utils import cookiejar_from_dict
 import re
 
-from create_files import SESSION_COOKIE, HTML_URL, HTML_FILE, OUTPUT_FILE, get_year_day, get_html
+from create_files import SESSION_COOKIE, HTML_URL, HTML_FILE, OUTPUT_FILE, get_year_day, get_html, OVERWRITE
 
 if __name__ == "__main__":
     the_year, the_day = get_year_day(sys.argv)
@@ -62,21 +62,31 @@ if __name__ == "__main__":
         # create file_B from template and replace placeholders (if part 2 article was found in html)
         if description:
             output_file = OUTPUT_FILE.format(str(the_year), the_day, 'B')
-            file_A = OUTPUT_FILE.format(str(the_year), the_day, 'B')
-            template = 'template_B.txt'
 
-            print(f'creating output file {(path / output_file).absolute()}')
-            substitutions = {
-                'filename': output_file,
-                'day': the_day,
-                'title': title,
-                'description': description,
-                'url': html_url,
-                'file_A': file_A,
-            }
+            # check for existing file and ask permission to overwrite
+            write = False
+            if (path / output_file).exists():
+                if input('\n' + OVERWRITE.format(path / output_file)).lower().startswith('y'):
+                    write = True
+            else:
+                write = True
 
-            output_string = Template(open(template, encoding='utf-8').read()).substitute(substitutions)
-            (path / output_file).write_text(output_string, encoding='utf-8')
+            if write:
+                file_A = OUTPUT_FILE.format(str(the_year), the_day, 'A')
+                template = 'template_B.txt'
+
+                print(f'creating output file {(path / output_file).absolute()}')
+                substitutions = {
+                    'filename': output_file,
+                    'day': the_day,
+                    'title': title,
+                    'description': description,
+                    'url': html_url,
+                    'file_A': file_A[:-3],  # cut '.py'
+                }
+
+                output_string = Template(open(template, encoding='utf-8').read()).substitute(substitutions)
+                (path / output_file).write_text(output_string, encoding='utf-8')
         else:
             print(f'part 2 not found, please solve part 1 first')
     else:
