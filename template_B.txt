@@ -1,9 +1,9 @@
-# <filename> - Day <day>: <title> - part 2
-# <description>
-# <url>
+# $filename - Day $day: $title - part 2
+# $description
+# $url
 
 
-from <file_A> import (
+from $file_A import (
     DATA_PATH,
     load_data,
     test_data,

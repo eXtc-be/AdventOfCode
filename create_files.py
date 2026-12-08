@@ -7,6 +7,8 @@
 from datetime import datetime
 import sys
 from pathlib import Path
+from string import Template
+
 import requests
 from requests import HTTPError
 from requests.utils import cookiejar_from_dict
@@ -168,23 +170,16 @@ if __name__ == "__main__":
         template = 'template_A.txt'
 
         print(f'creating output file {(path / output_file).absolute()}')
-        # TODO: use string.Template and substitute
-        with (open(template, 'r', encoding='utf-8') as in_file,
-              open(path / output_file, 'w', encoding='utf-8') as out_file):
-            for line in in_file:
-                if '<filename>' in line:
-                    line = line.replace('<filename>', output_file)
-                if '<day>' in line:
-                    line = line.replace('<day>', str(int(the_day)))
-                if '<title>' in line:
-                    line = line.replace('<title>', title)
-                if '<description>' in line:
-                    line = line.replace('<description>', description)
-                if '<url>' in line:
-                    line = line.replace('<url>', html_url)
-                if '<year>' in line:
-                    line = line.replace('<year>', str(the_year))
-                if '<0_day>' in line:
-                    line = line.replace('<0_day>', the_day)
 
-                out_file.write(line)
+        substitutions = {
+            'filename': output_file,
+            'day': the_day,
+            'title': title,
+            'description': description,
+            'url': html_url,
+            'year': the_year,
+            'z_day': the_day,
+        }
+
+        output_string = Template(open(template, encoding='utf-8').read()).substitute(substitutions)
+        (path / output_file).write_text(output_string, encoding='utf-8')

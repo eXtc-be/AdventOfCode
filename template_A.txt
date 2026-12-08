@@ -1,6 +1,6 @@
-# <filename> - Day <day>: <title> - part 1
-# <description>
-# <url>
+# $filename - Day $day: $title - part 1
+# $description
+# $url
 
 
 from tools import time_it
@@ -10,7 +10,7 @@ from tools import time_it
 from pprint import pprint
 
 
-DATA_PATH = './input_<year>_<0_day>'
+DATA_PATH = './input_${year}_$z_day'
 
 # other constants
 
