@@ -1,5 +1,6 @@
 # tools.py - some tools to be used by other programs
 
+
 import functools
 import time
 import os
@@ -7,15 +8,15 @@ import os
 
 # evaluates an integer and returns the integer and a string
 # the string is empty if the integer d==1, 's' in any other case
-def evalPlural(d):
+def eval_plural(d):
     return d, (d != 1 and 's' or '')
 
 
 # takes a duration in seconds and converts it to a more readable form
-# 1. all fields, no matter if they're zero
-# 2. only nonzero fields
-# 3. no zero leading fields
-def convertSeconds(duration, mode=3):
+# mode 1: all fields, no matter if they're zero
+# mode 2: only nonzero fields
+# mode 3: no zero leading fields
+def convert_seconds(duration, mode=3):
     days, hours = divmod(duration, 24 * 60 * 60)
     hours, minutes = divmod(hours, 60 * 60)
     minutes, seconds = divmod(minutes, 60)
@@ -37,12 +38,12 @@ def convertSeconds(duration, mode=3):
     # mode 1: return all fields, no matter what their value
     # e.g. 0 days, 0 hours, 3 minutes and 0 seconds
     if mode == 1:
-        r += '%d day%s, ' % evalPlural(days)
-        r += '%d hour%s, ' % evalPlural(hours)
-        r += '%d minute%s, ' % evalPlural(minutes)
-        r += second_format % evalPlural(seconds) + ', '
+        r += '%d day%s, ' % eval_plural(days)
+        r += '%d hour%s, ' % eval_plural(hours)
+        r += '%d minute%s, ' % eval_plural(minutes)
+        r += second_format % eval_plural(seconds) + ', '
         if milliseconds:
-            r += '%d millisecond%s' % evalPlural(milliseconds)
+            r += '%d millisecond%s' % eval_plural(milliseconds)
         else:
             if days or hours or minutes or seconds:
                 r = r[:-2]
@@ -52,12 +53,12 @@ def convertSeconds(duration, mode=3):
     # mode 2: don't return any fields with value==0
     # e.g. 3 hours, 2 seconds
     if mode == 2:
-        if days: r += '%d day%s, ' % evalPlural(days)
-        if hours: r += '%d hour%s, ' % evalPlural(hours)
-        if minutes: r += '%d minute%s, ' % evalPlural(minutes)
-        if seconds: r += second_format % evalPlural(seconds) + ', '
+        if days: r += '%d day%s, ' % eval_plural(days)
+        if hours: r += '%d hour%s, ' % eval_plural(hours)
+        if minutes: r += '%d minute%s, ' % eval_plural(minutes)
+        if seconds: r += second_format % eval_plural(seconds) + ', '
         if milliseconds:
-            r += '%d millisecond%s' % evalPlural(milliseconds)
+            r += '%d millisecond%s' % eval_plural(milliseconds)
         else:
             if r:
                 r = r[:-2]
@@ -68,25 +69,25 @@ def convertSeconds(duration, mode=3):
     # e.g. 3 minutes and 0 seconds
     if mode == 3:
         if days:
-            r += '%d day%s, ' % evalPlural(days)
-            r += '%d hour%s, ' % evalPlural(hours)
-            r += '%d minute%s and ' % evalPlural(minutes)
-            r += second_format % evalPlural(seconds)
+            r += '%d day%s, ' % eval_plural(days)
+            r += '%d hour%s, ' % eval_plural(hours)
+            r += '%d minute%s and ' % eval_plural(minutes)
+            r += second_format % eval_plural(seconds)
         else:
             if hours:
-                r += '%d hour%s, ' % evalPlural(hours)
-                r += '%d minute%s and ' % evalPlural(minutes)
-                r += second_format % evalPlural(seconds)
+                r += '%d hour%s, ' % eval_plural(hours)
+                r += '%d minute%s and ' % eval_plural(minutes)
+                r += second_format % eval_plural(seconds)
             else:
                 if minutes:
-                    r += '%d minute%s and ' % evalPlural(minutes)
-                    r += second_format % evalPlural(seconds)
+                    r += '%d minute%s and ' % eval_plural(minutes)
+                    r += second_format % eval_plural(seconds)
                 else:
                     if seconds:
-                        r += second_format % evalPlural(seconds)
+                        r += second_format % eval_plural(seconds)
                     else:
                         if milliseconds:
-                            r += '%d millisecond%s' % evalPlural(milliseconds)
+                            r += '%d millisecond%s' % eval_plural(milliseconds)
                         else:
                             r = 'less than a millisecond'
 
@@ -106,7 +107,7 @@ def time_it(func):
         value = func(*args, **kwargs)
         end_time = time.perf_counter()
         run_time = end_time - start_time
-        print(f"Finished {func.__name__!r} in {convertSeconds(run_time)}")
+        print(f"Finished {func.__name__!r} in {convert_seconds(run_time)}")
         return value
 
     return wrapper
@@ -125,7 +126,7 @@ if __name__ == "__main__":
             (24*2+3)*3600+56*60+12.3456789,  # 2 d, 3 h, 56 m, 12 s - 2 d, 3 h, 56 m, 12 s - 2 d, 3 h, 56 m and 12 s
             (24*2+0)*3600+0*60+12.3456789,   # 2 d, 0 h, 0 m, 12 s - 2 d, 12 s - 2 d, 0 h, 0 m and 12 s
     ):
-        print(convertSeconds(test, 1))
-        print(convertSeconds(test, 2))
-        print(convertSeconds(test, 3))
+        print(convert_seconds(test, 1))
+        print(convert_seconds(test, 2))
+        print(convert_seconds(test, 3))
         print('-' * 50)
