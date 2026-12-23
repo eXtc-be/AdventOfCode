@@ -175,7 +175,9 @@ dl_article.py
 *.ods
 
 a_star.py
+!tools/a_star.py
 dijkstra.py
+!tools/dijkstra.py
 
 _curses_tut/
 
