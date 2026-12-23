@@ -8,12 +8,11 @@ from datetime import datetime
 import sys
 from pathlib import Path
 from string import Template
-
+from shutil import rmtree
+import re
 import requests
 from requests import HTTPError
 from requests.utils import cookiejar_from_dict
-from shutil import rmtree
-import re
 
 OVERWRITE = '{} already exists! Are you sure you want to overwrite it (y/N)? '
 SESSION_COOKIE = 'session_cookie'
@@ -52,7 +51,10 @@ def get_year_day(args: list[str]) -> tuple[str, str]:
     default_day = None
 
     if the_year == current_year:
-        default_day = current_day
+        if int(current_day) > max_days:
+            default_day = str(max_days)
+        else:
+            default_day = current_day
     else:
         default_day = int(sorted(Path(the_year).glob('*/'))[-1].name)
         default_day = str(default_day + (1 if default_day < max_days else 0))

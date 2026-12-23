@@ -4,16 +4,12 @@
 # extracts today's title and description and inserts them into the template
 
 
-from datetime import datetime
 import sys
 from pathlib import Path
 from string import Template
-
-import requests
-from requests.utils import cookiejar_from_dict
 import re
 
-from get_part_1 import SESSION_COOKIE, HTML_URL, HTML_FILE, OUTPUT_FILE, get_year_day, get_html, OVERWRITE
+from get_part_1 import HTML_URL, HTML_FILE, OUTPUT_FILE, get_year_day, get_html, OVERWRITE
 
 if __name__ == "__main__":
     the_year, the_day = get_year_day(sys.argv)
